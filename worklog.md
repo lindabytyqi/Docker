@@ -1,4 +1,4 @@
-## Eseguire il primo container
+wda## Eseguire il primo container
 
 ```bash
 docker run hello-world
@@ -1028,3 +1028,424 @@ ci consente di avre un server che pubblica in tempo reale le modifiche al codice
 ```shell
 docker run -d -p 8100:80 --name my-apache-php-app -v .:/var/www/html php:7.2-apache
 ```
+
+
+
+SITUAZIONE:
+Ora ci serve il db
+quindi controlliamo sul registry docker quali immagini ci sono a disposizione e come farle partire (comandi, parametri, persistenza)
+
+Comando funzionante:
+```bash
+docker run --name some-mariadb -v /my/own/datadir:/var/lib/mysql:Z -e MARIADB_ROOT_PASSWORD=my-secret-pw -d mariadb:latest   
+```
+`:Z` normalmente ignorato da sistemi Ubuntu, Debian, mac e Windows. serve per cambiare la host director per sistemi SELinux
+
+
+### Creare il container MySQL
+
+Copia tutto questo comando su una sola riga:
+```bash
+docker run -d --name mysql-db -p 127.0.0.1:3306:3306 -e MYSQL_ROOT_PASSWORD=root123 -e MYSQL_DATABASE=i4ac -v mysql-data:/var/lib/mysql mysql:8.4
+```
+
+#### Significato dei parametri
+
+| Parametro | Significato |
+|-----------|-------------|
+| `-d` | Avvia il container in background |
+| `--name mysql-db` | Nome del container |
+| `-p 127.0.0.1:3306:3306` | Espone MySQL localmente sulla porta 3306 |
+| `-e MYSQL_ROOT_PASSWORD=root123` | Imposta la password |
+| `-e MYSQL_DATABASE=i4ac` | Crea automaticamente il database |
+| `-v mysql-data:/var/lib/mysql` | Configura la persistenza |
+| `mysql:8.4` | Immagine utilizzatay per sis |
+
+
+```bash
+docker exec -it mysql-db mysql -u root -p
+```
+
+Quando ti chiede la password, inserisci:
+```
+root123
+```
+
+
+```shell
+docker run --name miodb-mysql -v mysql-data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=pass123 -e MYSQL_DATABASE=labo -e MYSQL_USER=user -e MYSQL_PASSWORD=pass -d -p 3306:3306  mysql:latest
+```
+
+eseguito
+connessi tramite workbench
+creata tabella di test
+
+
+testiamo la persistenza dei dati
+supponiamo che è uscita una nuova versione di mysql
+come procediamo?
+
+- si elimina il container vecchio
+```shell
+docker stop miodb-mysql
+docker rm miodb-mysql
+
+o
+docker rm -f miodb-mysql
+```
+ 
+- ev si elimina l'immagine vecchia
+```shell
+docker image rm mysql:latest
+```
+- si scarica quella nuova
+```shell
+docker pull mysql:latest
+``` 
+
+- piccolo controllo che il volume mysql-data esiste ancora
+```shell
+docker volume ls
+DRIVER    VOLUME NAME
+local     mysql-data
+```
+- si fa partier eun nuovo container con gli stessi parametri
+```shell
+docker run --name miodb-mysql -v mysql-data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=pass123 -e MYSQL_DATABASE=labo -e MYSQL_USER=user -e MYSQL_PASSWORD=pass -d -p 3306:3306  mysql:latest
+```
+
+notiamo che lo start è piÙ veloce e il log non mostra di aver creato il db
+```shell
+r has access to 24 logical CPUs.
+2026-12-09T11:17:41.770641Z 0 [System] [MY-015603] [Server] MySQL Server has access to 16608931840 bytes of physical memory.
+2026-12-09T11:17:41.776596Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-09T11:17:41.905888Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-09T11:17:42.068658Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-09T11:17:42.068689Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-09T11:17:42.068694Z 0 [Warning] [MY-015696] [Server] TLS channel 'mysql_main' is not configured to require post-quantum key exchange algorithms; future TLS sessions may use a non-post-quantum key exchange algorithm because force_pqc is disabled
+2026-12-09T11:17:42.070570Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-09T11:17:42.087476Z 0 [Warning] [MY-015696] [Server] Plugin mysqlx reported: 'TLS channel 'mysqlx' is not configured to require post-quantum key exchange algorithms; future TLS sessions may use a non-post-quantum key exchange algorithm because force_pqc is disabled'
+2026-12-09T11:17:42.087618Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-12-09T11:17:42.087646Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '26.10.0'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+```
+
+se ci colleghiamo notiamo che i dati sono ancora presenti
+
+
+# 2026-12-16
+le cose da fare oggi sono ancora
+- immagine php
+- file php che si collega al db
+- test di connesione, ev insert di qualche dato
+
+Immagine: https://hub.docker.com/_/php
+
+
+
+FROM php:8.2-apache
+i primi test sarebbe interessante farli tramite bind mount, in modo da non dover creare per forza un'immagine
+
+```shell
+docker run -d -p 80:80 --name my-apache-php-app -v "$PWD":/var/www/html php:8.2-apache
+```
+
+
+per utenti windows
+```shell
+docker run -d -p 80:80 --name my-apache-php-app -v .:/var/www/html php:8.2-apache
+```
+
+funziona ma manca la libreria mysqli
+va installata con docker-php-ext-install durante il build dell'immagine
+
+o come comando in docker run
+
+
+```dockerfile
+FROM php:8.2-apache
+
+RUN docker-php-ext-install mysqli
+```
+build
+```shell
+docker build -t miophp:1 .
+docker run -d -p 8080:80  -v .:/var/www/html miophp:1
+```
+
+problema, localhost non è quello che ci aspettiamo
+
+usiamo $servername = "host.docker.internal";
+perchè "localhost" significa host del container php, non il nostro pc
+
+---
+come lavorare con + container in modo professionale
+
+Introdociamo Docker Compose
+
+
+comando utile, fa partire tutto lo stack
+```shell
+docker compose up -d
+```
+esegue solo uno dei servizi definiti nello stack
+```shell
+docker compose up [servicename] -d
+```
+ferma tutto lo stack
+```shell
+docker compose stop
+```
+
+elimina i container dello stack
+```shell
+docker compose rm
+```
+
+
+creiamo uno stack
+ci permette di lavorare con db e php con modifiche in tempo reale, utile per sviluppare
+```yaml
+name: stack-php-db
+services:
+  db:
+    image: 'mysql:latest'
+    ports:
+      - '3306:3306'
+    environment:
+      - MYSQL_PASSWORD=pass
+      - MYSQL_USER=user
+      - MYSQL_DATABASE=labo
+      - MYSQL_ROOT_PASSWORD=pass
+    volumes:
+      - 'mysql-data:/var/lib/mysql'
+    container_name: miodb-mysql
+
+  wweb:
+    image: miophp:1 #usiamo l'immagine già costruita
+    ports:
+      - 8081:80
+    volumes:
+      - .:/var/www/html
+    
+
+volumes:
+  mysql-data: # volume creato in precedenza trami il comando docker volume create mysql-data
+    external: true
+```
+
+nota: il container web si chiama
+ ✔ Container stack-php-db-wweb-1  Started   
+ combinazione del nome dello stack + nome del servizio
+
+
+ come migliorare -> far eseguie la build da docker in automatico
+
+passiamo ad usare le varaibili d'ambiente anche per php
+```yaml
+name: stack-php-db
+services:
+  db:
+    image: 'mysql:latest'
+    ports:
+      - '3306:3306'
+    environment:
+      - MYSQL_PASSWORD=pass
+      - MYSQL_USER=user
+      - MYSQL_DATABASE=labo
+      - MYSQL_ROOT_PASSWORD=pass
+    volumes:
+      - 'mysql-data:/var/lib/mysql'
+    container_name: miodb-mysql
+
+  wweb:
+    build: .  # usa il Dockerfile nella cartella attuale per fare la build
+    # image: miophp:1 # crea l'immagine usando l'istruzione build e da questo nome (non obbligatorio)
+    ports:
+      - 8081:80
+    environment:
+      - DB_HOST=host.docker.internal
+      - DB_USER=user
+      - DB_PASS=pass
+      - DB_NAME=labo
+    volumes:
+      - .:/var/www/html
+    
+
+volumes:
+  mysql-data: # volume creato in precedenza trami il comando docker volume create mysql-data
+    external: true
+```
+
+
+volendo si possono salvare le variabili in un file .env
+così da non dover ripetere i valori dentro il compose
+cambia un'po la sintassi e si usa ${VAR}
+
+```shell
+docker compose --env-file .stack-env up -d
+```
+
+```conf
+STACK_DB_PASS=pass
+STACK_DB_USER=user
+STACK_DB_NAME=labo
+STACK_DB_HOST=host.docker.internal
+```
+```yaml
+name: stack-php-db
+services:
+  db:
+    image: 'mysql:latest'
+    ports:
+      - '3306:3306'
+    environment:
+      - MYSQL_PASSWORD=${STACK_DB_PASS}
+      - MYSQL_USER=${STACK_DB_USER}
+      - MYSQL_DATABASE=${STACK_DB_NAME}
+      - MYSQL_ROOT_PASSWORD=pass
+    volumes:
+      - 'mysql-data:/var/lib/mysql'
+    container_name: miodb-mysql
+
+  wweb:
+    build: .  # usa il Dockerfile nella cartella attuale per fare la build
+    # image: miophp:1 # crea l'immagine usando l'istruzione build e da questo nome (non obbligatorio)
+    ports:
+      - 8081:80
+    environment:
+      - DB_HOST=${STACK_DB_HOST}
+      - DB_USER=${STACK_DB_USER}
+      - DB_PASS=${STACK_DB_PASS}
+      - DB_NAME=${STACK_DB_NAME}
+    volumes:
+      - .:/var/www/html
+    
+
+volumes:
+  mysql-data: # volume creato in precedenza trami il comando docker volume create mysql-data
+    external: true
+```
+
+
+impariamo che per ogni stack docker crea una rete dedicata
+nella rete gli ip dei container si risolvono con il nome del servizio, es "db"
+impariamo anche che le porte dei servizi sono già disponibili per la connessione, e che il port mapping, es: 3306:3306 serve a noi per collegarci al db, ma per il servizio web non sono necessari
+
+
+extra
+con
+```shell
+docker networks ls
+```
+vediamo il nome della rete creato da compose, che si chiama
+`[nomestack]_default`
+
+siccome non siamo mai contenti vogliamo cambiare il nome della rete
+
+aggiungiamo 
+```yaml
+networks:
+  net:
+```
+a livello di stack ma anche per ogni servizio
+
+
+
+
+### compito
+Come mi collego al db, dal pc, senza modificare lo stack?
+
+**suggerimento 1**: usare un'immagine che permette di vedere il contenuto di un db... magari con interfaccia web
+
+**suggerimento 2**: trovare un modo per collegarsi alla rete di uno stack in modo da approfittare del fatto che le porte dentro uno stack sono già "esposte"
+
+**suggerimento 3**: usare un docker compose oppure controllare se per `docker run` esiste un parametro "network" o simile, utilizzabile per collegare il container ad una rete specifica
+
+
+
+soluzione
+```shell
+docker run --network name -P adminer
+```
+in questo modo si collega il container alla rete voluta
+
+
+## Portainer
+come gestire docker via web, con i suoi vantaggi e svantaggi
+
+guida: https://docs.portainer.io/start/install-ce/server/docker/wsl
+
+```shell
+docker volume create portainer_data
+docker run -d -p 8000:8000 -p 9443:9443 --name portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:lts
+```
+usare `docker logs portainer` per ottenere la chiave di onboarding
+
+se la pw è stata persa usare il container di reset, istruzioni su https://docs.portainer.io/advanced/reset-admin
+
+
+cosa notiamo di importante
+- restart policy "always" interessante ma non così emozionante
+- bind `/var/run/docker.sock`... cos'è?
+
+Domanda che ci facciamo
+
+> Come fa Portainer che è un container a gestire Docker?
+
+
+### docker.sock
+
+il file `/var/run/docker.sock` è ....
+
+
+## 2026-12-13
+
+Visti i concetti di
+- microservizi
+- CI/CD
+
+prepariamo il nostro compose per il deploy tramite Portainer
+
+
+va tutto bene tramite la porta, che rendiamo dinamica tramite assegnazione da variabile d'ambiente
+```yaml
+name: stack-php-db
+services:
+  db:
+    image: 'mysql:latest'
+    environment:
+      - MYSQL_PASSWORD=${STACK_DB_PASS}
+      - MYSQL_USER=${STACK_DB_USER}
+      - MYSQL_DATABASE=${STACK_DB_NAME}
+      - MYSQL_ROOT_PASSWORD=pass
+    volumes:
+      - 'mysql-data:/var/lib/mysql'
+    container_name: miodb-mysql
+    networks:
+      - net
+
+  wweb:
+    build: .  # usa il Dockerfile nella cartella attuale per fare la build
+    # image: miophp:1 # crea l'immagine usando l'istruzione build e da questo nome (non obbligatorio)
+    ports:
+      - ${PORT}$:80
+    environment:
+      - DB_HOST=${STACK_DB_HOST}
+      - DB_USER=${STACK_DB_USER}
+      - DB_PASS=${STACK_DB_PASS}
+      - DB_NAME=${STACK_DB_NAME}
+    volumes:
+      - .:/var/www/html
+    networks:
+      - net
+    
+
+networks:
+  net:
+
+volumes:
+  mysql-data: # volume creato in precedenza trami il comando docker volume create mysql-data
+    external: true
+```
+
+e aggiorniamo il file php per indicare la versione
