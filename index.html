@@ -3,454 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Docker Trash Universe</title>
+    <title>Docker ft. Elijah Wood</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="gif-background"></div>
-
     <header>
-
-        <img class="header-gif"
-             src="https://media.giphy.com/media/qu9nEIBRG8BNp5ZHkq/giphy.gif"
+        <img class="avatar"
+             src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Elijah_Wood_(47955399861)_(cropped).jpg/250px-Elijah_Wood_(47955399861)_(cropped).jpg"
              alt="Elijah Wood">
 
-        <h1>DOCKER<br><span>TRASH UNIVERSE</span></h1>
+        <h1>Docker & MySQL</h1>
 
-        <img class="header-gif"
-             src="https://media.giphy.com/media/uQCGWJr8tU2rXFEPEP/giphy.gif"
-             alt="Patrick Rabbit">
-
+        <img class="avatar"
+             src="https://media.giphy.com/media/qu9nEIBRG8BNp5ZHkq/giphy.gif"
+             alt="Elijah Wood">
     </header>
 
     <main>
 
-        <section class="top-grid">
+        <div class="layout">
 
-            <article class="meme-card" id="elijahPlayer"></article>
+            <aside class="gallery">
 
-            <section class="connection-box" id="connectionBox">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Elijah_Wood_2014_Comic_Con.jpg/330px-Elijah_Wood_2014_Comic_Con.jpg"
+                     alt="Elijah Wood">
 
-                <div class="terminal-header">
-                    🔴 🟡 🟢 DATABASE.PHP
+                <img src="https://media.giphy.com/media/qu9nEIBRG8BNp5ZHkq/giphy.gif"
+                     alt="Elijah Wood laughing">
+
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Elijah_Wood_(47955397556)_(cropped).jpg/347px-Elijah_Wood_(47955397556)_(cropped).jpg"
+                     alt="Elijah Wood">
+
+            </aside>
+
+            <section class="card">
+
+                <img class="reaction"
+                     src="https://media.giphy.com/media/qu9nEIBRG8BNp5ZHkq/giphy.gif"
+                     alt="Elijah Wood laughing">
+
+                <h2>Test di connessione</h2>
+
+                <p>Connessione MySQL tramite variabili d'ambiente.</p>
+
+                <div id="result" role="status">
+                    Connessione in corso...
                 </div>
 
-                <div class="terminal-content">
+                <button onclick="checkConnection()">
+                    Riprova connessione
+                </button>
 
-                    <img id="statusGif"
-                         src="https://media.giphy.com/media/MZocLC5dJprPTcrm65/giphy.gif"
-                         alt="Reaction">
+                <div class="small-gifs">
 
-                    <h2 id="reaction">CONNECTING...</h2>
+                    <img src="https://media.giphy.com/media/uQCGWJr8tU2rXFEPEP/giphy.gif"
+                         alt="Patrick Rabbit">
 
-                    <pre id="result" role="status">Connessione in corso...</pre>
+                    <img src="https://media.giphy.com/media/3nzWmOFkFKU7WRfcOR/giphy.gif"
+                         alt="Patrick Star">
 
-                    <button id="retry" onclick="checkConnection()">
-                        🤏 CLOCK IT
-                    </button>
+                    <img src="https://media.giphy.com/media/l3vRfhFD8hJCiP0uQ/giphy.gif"
+                         alt="Pumpkin Dance">
 
                 </div>
 
             </section>
 
-            <article class="meme-card" id="patrickPlayer"></article>
+            <aside class="gallery">
 
-        </section>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Elijah_Wood_(47955399861)_(cropped).jpg/250px-Elijah_Wood_(47955399861)_(cropped).jpg"
+                     alt="Elijah Wood">
 
-        <section class="buttons">
+                <img src="https://media.giphy.com/media/qu9nEIBRG8BNp5ZHkq/giphy.gif"
+                     alt="Elijah Wood laughing">
 
-            <button onclick="shuffleMemes()">
-                🔀 RANDOM TRASH
-            </button>
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Elijah_Wood_2014_Comic_Con.jpg/330px-Elijah_Wood_2014_Comic_Con.jpg"
+                     alt="Elijah Wood">
 
-            <button onclick="playRandom()">
-                🎰 RANDOM VIDEO
-            </button>
+            </aside>
 
-            <button onclick="toggleChaos()">
-                💋 DELIRIUM MODE
-            </button>
-
-            <button onclick="stopVideos()">
-                🛑 STOP ALL
-            </button>
-
-        </section>
-
-        <section class="meme-grid" id="memeGrid"></section>
+        </div>
 
     </main>
 
-    <dialog id="videoDialog">
-
-        <button class="close-button" onclick="closeDialog()">✕</button>
-
-        <div id="randomPlayer"></div>
-
-    </dialog>
-
     <footer>
-        🐳 PHP / MYSQL / PORTAINER / DISAGIO
+        <p>Powered by Docker, PHP, MySQL & Elijah Wood.</p>
+
+        <small>
+            Foto: Gage Skidmore, Wikimedia Commons —
+            <a href="https://creativecommons.org/licenses/by-sa/2.0/">
+                CC BY-SA 2.0
+            </a>
+            · GIF: GIPHY
+        </small>
     </footer>
 
     <script>
 
-        const memes = [
-
-            {
-                name: "Elijah Wood",
-                type: "youtube",
-                id: "OXBw9v1fC7g",
-                file: "elijah-wood.mp4",
-                color: "#ff85c8"
-            },
-
-            {
-                name: "Patrick Rabbit",
-                type: "youtube",
-                id: "MXic5YOwlDs",
-                file: "patrick-rabbit.mp4",
-                color: "#baff00"
-            },
-
-            {
-                name: "67",
-                type: "youtube",
-                id: "L7ejl_Hj3A8",
-                file: "67.mp4",
-                color: "#ffff00"
-            },
-
-            {
-                name: "Aura farming",
-                type: "youtube",
-                id: "C8z3je3s8Ns",
-                file: "aura.mp4",
-                color: "#ff8d00"
-            },
-
-            {
-                name: "Rosario — OH MY GOD",
-                type: "tiktok",
-                id: "7715760903081250070",
-                file: "rosario.mp4",
-                color: "#cf8cff"
-            },
-
-            {
-                name: "Rosario — OH MY GOD Edit",
-                type: "tiktok",
-                id: "7719809760786189582",
-                file: "rosario-edit.mp4",
-                color: "#ff90e4"
-            },
-
-            {
-                name: "Io sono Hitler — meme",
-                type: "youtube",
-                id: "Efw470dlWZM",
-                file: "vecchio.mp4",
-                color: "#ffffff"
-            },
-
-            {
-                name: "Vannacci — Jingle Bells, discorso",
-                type: "dailymotion",
-                id: "xbzqzo2",
-                file: "vannacci.mp4",
-                color: "#ee3030"
-            },
-
-            {
-                name: "Clock it",
-                type: "reaction",
-                gif: "18385213236976692324",
-                sound: "nita-90210",
-                file: "clock-it.mp4",
-                color: "#ff69b4"
-            },
-
-            {
-                name: "Schizzo male",
-                type: "youtube",
-                id: "VKuxUz1ckm8",
-                file: "schizzo-male.mp4",
-                color: "#ff79bc"
-            },
-
-            {
-                name: "Le truzze — Susy",
-                type: "youtube",
-                id: "xsgQiTDlUBs",
-                file: "truzze.mp4",
-                color: "#ff00c8"
-            },
-
-            {
-                name: "Justin perché no Napoli?",
-                type: "youtube",
-                id: "8axH0cCRBpw",
-                file: "justin.mp4",
-                color: "#31dfff"
-            },
-
-            {
-                name: "Signora i limoni",
-                type: "youtube",
-                id: "9sh2SwfuO44",
-                file: "limoni.mp4",
-                color: "#e7ff00"
-            },
-
-            {
-                name: "Un crecks",
-                type: "youtube",
-                id: "VJE_1LHsfXo",
-                file: "crecks.mp4",
-                color: "#ffbd3d"
-            },
-
-            {
-                name: "Pumpkin Dance",
-                type: "youtube",
-                id: "v4IC7qaNr7I",
-                file: "pumpkin.mp4",
-                color: "#ff8c00"
-            },
-
-            {
-                name: "Troppi ricordi",
-                type: "youtube",
-                id: "kDvmLpUx0qk",
-                file: "troppi-ricordi.mp4",
-                color: "#b8a1ff"
-            },
-
-            {
-                name: "Ma è del mestiere questa?",
-                type: "youtube",
-                id: "FAzNSg1avZs",
-                file: "mestiere.mp4",
-                color: "#6cffd9"
-            },
-
-            {
-                name: "Non ce n'è coviddi — Remix",
-                type: "youtube",
-                id: "wXNFrZetw3w",
-                file: "coviddi.mp4",
-                color: "#ff9dce"
-            }
-
-        ];
-
-
-        // GENERAZIONE DEI PLAYER
-
-        function getPlayerURL(meme, autoplay = false) {
-
-            const auto = autoplay ? 1 : 0;
-
-            switch (meme.type) {
-
-                case "youtube":
-
-                    return `https://www.youtube-nocookie.com/embed/${meme.id}?autoplay=${auto}&controls=1&playsinline=1&rel=0&fs=1`;
-
-                case "tiktok":
-
-                    return `https://www.tiktok.com/player/v1/${meme.id}?autoplay=${auto}&controls=1&loop=1&description=0`;
-
-                case "dailymotion":
-
-                    return `https://www.dailymotion.com/embed/video/${meme.id}?autoplay=${auto}`;
-
-                default:
-
-                    return "";
-
-            }
-
-        }
-
-
-        // CONTROLLO VIDEO LOCALI
-        // Se un MP4 esiste nella cartella memes,
-        // viene utilizzato al posto del player esterno.
-
-        async function localVideoExists(file) {
-
-            try {
-
-                const response = await fetch(
-                    "memes/" + file,
-                    { method: "HEAD" }
-                );
-
-                const type = response.headers.get("content-type") || "";
-
-                return response.ok && type.startsWith("video/");
-
-            } catch {
-
-                return false;
-
-            }
-
-        }
-
-
-        // CARICAMENTO VIDEO CON AUDIO
-
-        async function mountPlayer(container, meme, autoplay = false) {
-
-            container.innerHTML = "";
-
-            const hasLocalVideo = await localVideoExists(meme.file);
-
-            if (hasLocalVideo) {
-
-                const video = document.createElement("video");
-
-                video.src = "memes/" + meme.file;
-                video.controls = true;
-                video.autoplay = autoplay;
-                video.playsInline = true;
-                video.preload = "metadata";
-                video.loop = true;
-                video.muted = false;
-
-                video.volume = 0.8;
-
-                video.className = "native-player";
-
-                video.addEventListener("play", () => {
-
-                    document.querySelectorAll("video").forEach(other => {
-
-                        if (other !== video) {
-                            other.pause();
-                        }
-
-                    });
-
-                });
-
-                container.appendChild(video);
-
-                return;
-
-            }
-
-            if (meme.type === "reaction") {
-
-                container.innerHTML = `
-                    <iframe
-                        src="https://tenor.com/embed/${meme.gif}"
-                        title="Clock it GIF"
-                        loading="lazy">
-                    </iframe>
-
-                    <iframe
-                        class="audio-player"
-                        src="https://www.myinstants.com/instant/${meme.sound}/embed/"
-                        title="Clock it audio">
-                    </iframe>
-                `;
-
-                return;
-
-            }
-
-            const iframe = document.createElement("iframe");
-
-            iframe.src = getPlayerURL(meme, autoplay);
-            iframe.title = meme.name;
-            iframe.loading = "lazy";
-
-            iframe.allow =
-                "autoplay; encrypted-media; fullscreen; picture-in-picture";
-
-            iframe.allowFullscreen = true;
-
-            iframe.referrerPolicy = "strict-origin-when-cross-origin";
-
-            iframe.className = "embedded-player";
-
-            container.appendChild(iframe);
-
-        }
-
-
-        // CREAZIONE DELLA GRIGLIA DEI MEME
-
-        function renderMemes() {
-
-            const grid = document.getElementById("memeGrid");
-
-            grid.innerHTML = "";
-
-            memes.slice(2).forEach(meme => {
-
-                const card = document.createElement("article");
-
-                card.className = "meme-card";
-
-                card.style.setProperty(
-                    "--card-color",
-                    meme.color
-                );
-
-                const player = document.createElement("div");
-
-                player.className = "player-wrapper";
-
-                const title = document.createElement("h3");
-
-                title.textContent = meme.name;
-
-                card.appendChild(player);
-                card.appendChild(title);
-
-                grid.appendChild(card);
-
-                mountPlayer(player, meme);
-
-            });
-
-        }
-
-
-        // CONNESSIONE PHP
-
         async function checkConnection() {
-
-            const box = document.getElementById("connectionBox");
-
-            const reaction = document.getElementById("reaction");
 
             const result = document.getElementById("result");
 
-            const gif = document.getElementById("statusGif");
-
-            const retry = document.getElementById("retry");
-
-            retry.disabled = true;
-
-            box.classList.remove("success", "error");
-
-            reaction.textContent = "CONNECTING...";
-
-            result.textContent = "Connessione con MySQL...";
+            result.className = "";
+            result.textContent = "Connessione in corso...";
 
             try {
 
-                const response = await fetch(
-                    "connection.php",
-                    { cache: "no-store" }
-                );
+                const response = await fetch("connection.php", {
+                    cache: "no-store"
+                });
 
                 const data = (await response.text()).trim();
 
@@ -461,158 +124,22 @@
                     data === "Connected successfully"
                 ) {
 
-                    box.classList.add("success");
-
-                    reaction.textContent = "CONNECTED 💋";
-
-                    gif.src =
-                        "https://media.giphy.com/media/qu9nEIBRG8BNp5ZHkq/giphy.gif";
+                    result.className = "success";
 
                 } else {
 
-                    showError();
+                    result.className = "error";
 
                 }
 
             } catch {
 
-                result.textContent = "Errore di connessione";
-
-                showError();
-
-            } finally {
-
-                retry.disabled = false;
+                result.textContent = "Connection failed";
+                result.className = "error";
 
             }
 
         }
-
-
-        function showError() {
-
-            document.getElementById("connectionBox")
-                .classList.add("error");
-
-            document.getElementById("reaction").textContent =
-                "SCHIZZO MALE";
-
-            document.getElementById("statusGif").src =
-                "https://media.giphy.com/media/3nzWmOFkFKU7WRfcOR/giphy.gif";
-
-        }
-
-
-        // RANDOM MEMES
-
-        function shuffleMemes() {
-
-            const grid = document.getElementById("memeGrid");
-
-            const cards = Array.from(grid.children);
-
-            for (let i = cards.length - 1; i > 0; i--) {
-
-                const j = Math.floor(Math.random() * (i + 1));
-
-                [cards[i], cards[j]] = [cards[j], cards[i]];
-
-            }
-
-            cards.forEach(card => grid.appendChild(card));
-
-        }
-
-
-        // RANDOM PLAYER
-
-        async function playRandom() {
-
-            stopVideos();
-
-            const playable = memes.filter(meme =>
-                meme.type !== "reaction"
-            );
-
-            const meme = playable[
-                Math.floor(Math.random() * playable.length)
-            ];
-
-            const dialog = document.getElementById("videoDialog");
-
-            const player = document.getElementById("randomPlayer");
-
-            dialog.showModal();
-
-            await mountPlayer(player, meme, true);
-
-        }
-
-
-        function closeDialog() {
-
-            document.getElementById("videoDialog").close();
-
-        }
-
-
-        document.getElementById("videoDialog")
-            .addEventListener("close", () => {
-
-                document.getElementById("randomPlayer").innerHTML = "";
-
-            });
-
-
-        // STOP TUTTI I VIDEO
-
-        function stopVideos() {
-
-            document.querySelectorAll("video").forEach(video => {
-
-                video.pause();
-
-            });
-
-            document.querySelectorAll("iframe").forEach(frame => {
-
-                const source = frame.src;
-
-                if (!source) return;
-
-                const url = new URL(source);
-
-                url.searchParams.set("autoplay", "0");
-
-                frame.src = url.toString();
-
-            });
-
-        }
-
-
-        // DELIRIUM
-
-        function toggleChaos() {
-
-            document.body.classList.toggle("chaos");
-
-        }
-
-
-        // AVVIO
-
-        mountPlayer(
-            document.getElementById("elijahPlayer"),
-            memes[0]
-        );
-
-        mountPlayer(
-            document.getElementById("patrickPlayer"),
-            memes[1]
-        );
-
-        renderMemes();
 
         checkConnection();
 
