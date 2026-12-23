@@ -1,316 +1,379 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Docker – Trash Edition 💋</title>
+    <title>Docker Trash Universe</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="marquee">
-        <div class="marquee-content">
-            💋 CLOCK IT 💋 SCHIZZO MALE 💋 67 💋
-            OH MY GOED 💋 SIGNORA I LIMONI 💋
-            UN CRECKS 💋 AURA +100000 💋
-            DOV'È JUSTIN 💋 LE TRUZZE 💋
-            CLOCK IT 💋 SCHIZZO MALE 💋 67 💋
-            OH MY GOED 💋 SIGNORA I LIMONI 💋
-        </div>
-    </div>
-
-    <div class="floating-text sticker-1">67</div>
-    <div class="floating-text sticker-2">+999 AURA</div>
-    <div class="floating-text sticker-3">CLOCK IT 🤏</div>
-    <div class="floating-text sticker-4">UN CRECKS</div>
-    <div class="floating-text sticker-5">SCHIZZO MALE</div>
-    <div class="floating-text sticker-6">🍋</div>
+    <div class="gif-background"></div>
 
     <header>
-        <span class="badge">CERTIFIED TRASH ITALIANO</span>
 
-        <h1>DOCKER<br><span>TRUZZO EDITION</span></h1>
+        <img class="header-gif"
+             src="https://media.giphy.com/media/qu9nEIBRG8BNp5ZHkq/giphy.gif"
+             alt="Elijah Wood">
 
-        <p>Il database più iconico di tutta la I4AC 💋</p>
+        <h1>DOCKER<br><span>TRASH UNIVERSE</span></h1>
+
+        <img class="header-gif"
+             src="https://media.giphy.com/media/uQCGWJr8tU2rXFEPEP/giphy.gif"
+             alt="Patrick Rabbit">
+
     </header>
 
     <main>
 
-        <section class="main-grid">
+        <section class="top-grid">
 
-            <div class="meme-card rotate-left">
-                <img src="https://media.giphy.com/media/qu9nEIBRG8BNp5ZHkq/giphy.gif"
-                     alt="Elijah Wood">
+            <article class="meme-card">
+                <iframe
+                    src="https://www.youtube.com/embed/OXBw9v1fC7g"
+                    title="Elijah Wood"
+                    allow="autoplay; encrypted-media; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </article>
 
-                <h3>IO QUANDO FUNZIONA AL PRIMO COLPO</h3>
-            </div>
-
-            <div class="connection-box" id="connectionBox">
+            <section class="connection-box" id="connectionBox">
 
                 <div class="terminal-header">
-                    🔴 🟡 🟢
-                    <span>database.exe</span>
+                    🔴 🟡 🟢 CONNECTION.PHP
                 </div>
 
                 <div class="terminal-content">
 
-                    <div class="status-label" id="statusLabel">
-                        CONNESSIONE IN CORSO...
-                    </div>
+                    <img id="statusGif"
+                         src="https://media.giphy.com/media/MZocLC5dJprPTcrm65/giphy.gif"
+                         alt="Reaction">
 
-                    <h2 id="reaction">
-                        OH MY GOED
-                    </h2>
+                    <h2 id="reaction">CONNECTING...</h2>
 
-                    <div class="php-output" id="result"
-                         role="status" aria-live="polite">
-                        Sto interrogando il database...
-                    </div>
+                    <pre id="result" role="status">
+                        Test di connessione in corso...
+                    </pre>
 
-                    <div class="aura-box">
-                        AURA:
-                        <strong id="aura">...</strong>
-                    </div>
-
-                    <button onclick="checkConnection()" id="retry">
-                        🤏 CLOCK IT — RIPROVA
+                    <button id="retry" onclick="checkConnection()">
+                        🤏 RETRY
                     </button>
 
                 </div>
 
-            </div>
+            </section>
 
-            <div class="meme-card rotate-right">
-                <img src="https://media.giphy.com/media/uQCGWJr8tU2rXFEPEP/giphy.gif"
-                     alt="Patrick Rabbit">
+            <article class="meme-card">
 
-                <h3>IL MIO ULTIMO NEURONE DURANTE DOCKER</h3>
-            </div>
-
-        </section>
-
-        <h2 class="section-title">💋 MUSEO NAZIONALE DEL TRASH 💋</h2>
-
-        <section class="meme-grid">
-
-            <article class="meme-card pink">
-                <img src="https://media.giphy.com/media/HsY59UTDaKwW4lNm0B/giphy.gif"
-                     alt="67 meme">
-                <h3>SIX SEVEN</h3>
-                <p>+676767 aura</p>
-            </article>
-
-            <article class="meme-card yellow">
-                <div class="tenor-gif-embed"
-                     data-postid="14599271"
-                     data-share-method="host"
-                     data-aspect-ratio="1.4"
-                     data-width="100%">
-                    <a href="https://tenor.com/view/schizzo-male-selfie-upset-frustrated-gif-14599271">
-                        Schizzo male
-                    </a>
-                </div>
-
-                <h3>SCHIZZO MALE</h3>
-                <p>Quando la porta 8080 è già occupata.</p>
-            </article>
-
-            <article class="meme-card green">
-                <div class="tenor-gif-embed"
-                     data-postid="18775231"
-                     data-share-method="host"
-                     data-aspect-ratio="1.33"
-                     data-width="100%">
-                    <a href="https://tenor.com/view/limoni-signora-trashitaliano-gif-18775231">
-                        Signora i limoni
-                    </a>
-                </div>
-
-                <h3>SIGNORA I LIMONI 🍋</h3>
-                <p>Variabili d'ambiente fresche di giornata.</p>
-            </article>
-
-            <article class="meme-card purple">
-                <div class="tenor-gif-embed"
-                     data-postid="3687054196668907537"
-                     data-share-method="host"
-                     data-aspect-ratio="1.19"
-                     data-width="100%">
-                    <a href="https://tenor.com/view/latto-clock-it-gif-3687054196668907537">
-                        Clock it
-                    </a>
-                </div>
-
-                <h3>CLOCK IT 🤏</h3>
-                <p>Quando il professore trova zero errori.</p>
-            </article>
-
-            <article class="meme-card orange">
-                <img src="https://media.giphy.com/media/l3vRfhFD8hJCiP0uQ/giphy.gif"
-                     alt="Pumpkin Dance">
-
-                <h3>PUMPKIN</h3>
-                <p>Io dopo il git push.</p>
-            </article>
-
-            <article class="meme-card blue">
-                <img src="https://media.giphy.com/media/3nzWmOFkFKU7WRfcOR/giphy.gif"
-                     alt="Patrick sconvolto">
-
-                <h3>MA IN CHE SENSO</h3>
-                <p>Docker ha cambiato l'indirizzo IP.</p>
-            </article>
-
-            <!--
-                Per questi meme non è stato verificato un URL diretto
-                della GIF esatta. Inserisci le GIF nella cartella memes.
-                Se mancano, viene mostrata comunque la scritta.
-            -->
-
-            <article class="meme-card pink">
-                <img src="memes/rosario.gif"
-                     alt="Rosario Oh my goed"
-                     onerror="this.hidden=true">
-
-                <div class="giant-text">OH MY GOED 💅</div>
-                <h3>ROSARIO</h3>
-                <p>VAI AZZURRA!</p>
-            </article>
-
-            <article class="meme-card yellow">
-                <img src="memes/crecks.gif"
-                     alt="Un crecks"
-                     onerror="this.hidden=true">
-
-                <div class="giant-text">UN CRECKS</div>
-                <h3>E UN GONFIABILE</h3>
-                <p>Quando il professore controlla il progetto.</p>
-            </article>
-
-            <article class="meme-card purple">
-                <img src="memes/truzze.gif"
-                     alt="Le truzze"
-                     onerror="this.hidden=true">
-
-                <div class="giant-text">LE TRUZZE 💋</div>
-                <h3>TRUZZA CERTIFICATA</h3>
-                <p>Docker ma con le unghie in gel.</p>
-            </article>
-
-            <article class="meme-card white">
                 <iframe
-                    src="https://www.youtube-nocookie.com/embed/pQenFwVjZ4w"
-                    title="Meme italiano"
-                    loading="lazy"
+                    src="https://www.tiktok.com/player/v1/7719507197528444190"
+                    title="Patrick Rabbit"
+                    allow="autoplay; fullscreen"
                     allowfullscreen>
                 </iframe>
 
-                <h3>IL VECCHIO DEL MEME</h3>
-                <p>Il momento meno prevedibile del laboratorio.</p>
-            </article>
+                <a href="https://www.youtube.com/watch?v=MXic5YOwlDs"
+                   target="_blank" rel="noopener">
+                    Versione YouTube
+                </a>
 
-            <article class="meme-card green">
-                <img src="memes/vannacci.gif"
-                     alt="Vannacci Jingle Bells"
-                     onerror="this.hidden=true">
-
-                <div class="giant-text">JINGLE BELL 🎄</div>
-                <h3>È NATALE!</h3>
-
-                <iframe class="sound"
-                    src="https://www.myinstants.com/instant/jingle-bell-jingle-bell-vannacci-55340/embed/"
-                    title="Vannacci soundboard"
-                    loading="lazy">
-                </iframe>
-            </article>
-
-            <article class="meme-card orange">
-                <img src="memes/justin.gif"
-                     alt="Justin perché non Napoli"
-                     onerror="this.hidden=true">
-
-                <div class="giant-text">DOV'È JUSTIN?</div>
-                <h3>PERCHÉ NON NAPOLI 😭</h3>
-
-                <iframe class="sound"
-                    src="https://www.myinstants.com/instant/perche-non-napoli-justin-noi-ti-vogliamo-vedere-73507/embed/"
-                    title="Justin soundboard"
-                    loading="lazy">
-                </iframe>
             </article>
 
         </section>
 
-        <section class="aura-section">
+        <section class="meme-grid" id="memeGrid"></section>
 
-            <h2>AURA FARMING STATION</h2>
+        <section class="buttons">
 
-            <div class="aura-counter" id="auraCounter">0</div>
-
-            <button onclick="farmAura(event)">
-                🤏 FARMA AURA
+            <button onclick="shuffleMemes()">
+                🔀 RANDOM TRASH
             </button>
 
-            <button onclick="toggleChaos()" id="chaosButton">
-                ATTIVA IL DELIRIO
+            <button onclick="playRandom()">
+                🎰 RANDOM MEME
             </button>
 
-            <button onclick="toggleCalm()" id="calmButton">
-                MODALITÀ CALMA
+            <button onclick="toggleChaos()">
+                💋 DELIRIUM MODE
+            </button>
+
+            <button onclick="stopVideos()">
+                🛑 STOP VIDEO
             </button>
 
         </section>
 
     </main>
 
-    <footer>
-        <strong>DOCKER TRUZZO EDITION</strong>
-        <p>Powered by PHP, MySQL, Portainer e disagio.</p>
-        <p>© 2026 — 67 Industries 💋</p>
-    </footer>
+    <dialog id="videoDialog">
 
-    <div id="toast" role="status"></div>
+        <button class="close-button"
+                onclick="document.getElementById('videoDialog').close()">
+            ✕
+        </button>
+
+        <iframe id="randomPlayer"
+                title="Random meme"
+                allow="autoplay; encrypted-media; fullscreen"
+                allowfullscreen>
+        </iframe>
+
+    </dialog>
+
+    <footer>
+        🐳 PHP / MYSQL / PORTAINER / DISAGIO
+    </footer>
 
     <script async src="https://tenor.com/embed.js"></script>
 
     <script>
 
-        let aura = 0;
-        let chaos = false;
-        let chaosInterval;
+        const memes = [
 
-        const phrases = [
-            "CLOCK IT 🤏",
-            "SCHIZZO MALE",
-            "OH MY GOED",
-            "67",
-            "UN CRECKS",
-            "SIGNORA I LIMONI 🍋",
-            "LE TRUZZE 💋",
-            "JINGLE BELL È NATALE 🎄",
-            "DOV'È JUSTIN?",
-            "+1000 AURA",
-            "VAI AZZURRA",
-            "PERCHÉ NON NAPOLI"
+            {
+                name: "Patrick Rabbit",
+                platform: "tiktok",
+                id: "7719507197528444190",
+                color: "#baff00"
+            },
+
+            {
+                name: "Elijah Wood",
+                platform: "youtube",
+                id: "OXBw9v1fC7g",
+                color: "#ff85c8"
+            },
+
+            {
+                name: "Rosario — OH MY GOD",
+                platform: "tiktok",
+                id: "7715760903081250070",
+                color: "#cf8cff"
+            },
+
+            {
+                name: "Rosario — meme audio",
+                platform: "tiktok",
+                id: "7719809760786189582",
+                color: "#ff90e4"
+            },
+
+            {
+                name: "67",
+                platform: "youtube",
+                id: "L7ejl_Hj3A8",
+                color: "#ffff00"
+            },
+
+            {
+                name: "Aura farming",
+                platform: "youtube",
+                id: "C8z3je3s8Ns",
+                color: "#ff8d00"
+            },
+
+            {
+                name: "Vannacci — Jingle Bells, discorso",
+                platform: "dailymotion",
+                id: "xbzqzo2",
+                color: "#ee3030"
+            },
+
+            {
+                name: "Il vecchio italiano",
+                platform: "youtube",
+                id: "pQenFwVjZ4w",
+                color: "#ffffff"
+            },
+
+            {
+                name: "Schizzo male",
+                platform: "youtube",
+                id: "VKuxUz1ckm8",
+                color: "#ff79bc"
+            },
+
+            {
+                name: "Signora i limoni",
+                platform: "youtube",
+                id: "9sh2SwfuO44",
+                color: "#e7ff00"
+            },
+
+            {
+                name: "Justin, perché no Napoli?",
+                platform: "youtube",
+                id: "8axH0cCRBpw",
+                color: "#31dfff"
+            },
+
+            {
+                name: "Un crecks e un gonfiabile",
+                platform: "youtube",
+                id: "VJE_1LHsfXo",
+                fallback: "https://salda.ws/video.php?id=VJE_1LHsfXo",
+                color: "#ffbd3d"
+            },
+
+            {
+                name: "Susy la ragazza truzza",
+                platform: "youtube",
+                id: "xsgQiTDlUBs",
+                color: "#ff00c8"
+            },
+
+            {
+                name: "Pumpkin Dance",
+                platform: "youtube",
+                id: "v4IC7qaNr7I",
+                color: "#ff8c00"
+            },
+
+            {
+                name: "Non ce la faccio, troppi ricordi",
+                platform: "youtube",
+                id: "kDvmLpUx0qk",
+                color: "#b8a1ff"
+            },
+
+            {
+                name: "Ma è del mestiere questa?",
+                platform: "youtube",
+                id: "FAzNSg1avZs",
+                color: "#6cffd9"
+            },
+
+            {
+                name: "Non ce n'è coviddi — Remix",
+                platform: "youtube",
+                id: "wXNFrZetw3w",
+                color: "#ff9dce"
+            }
+
         ];
+
+        function getEmbed(meme, autoplay = false) {
+
+            if (meme.platform === "youtube") {
+
+                return "https://www.youtube.com/embed/" +
+                    meme.id +
+                    "?autoplay=" + (autoplay ? 1 : 0) +
+                    "&playsinline=1&rel=0";
+
+            }
+
+            if (meme.platform === "tiktok") {
+
+                return "https://www.tiktok.com/player/v1/" +
+                    meme.id +
+                    "?autoplay=" + (autoplay ? 1 : 0) +
+                    "&controls=1&loop=1";
+
+            }
+
+            if (meme.platform === "dailymotion") {
+
+                return "https://www.dailymotion.com/embed/video/" +
+                    meme.id;
+
+            }
+
+        }
+
+        function getOriginal(meme) {
+
+            if (meme.fallback) return meme.fallback;
+
+            if (meme.platform === "youtube") {
+                return "https://www.youtube.com/watch?v=" + meme.id;
+            }
+
+            if (meme.platform === "tiktok") {
+                return "https://www.tiktok.com/player/v1/" + meme.id;
+            }
+
+            return "https://www.dailymotion.com/video/" + meme.id;
+
+        }
+
+        function renderMemes() {
+
+            const grid = document.getElementById("memeGrid");
+
+            grid.innerHTML = memes.map(meme => `
+
+                <article class="meme-card"
+                         style="--card-color:${meme.color}">
+
+                    <iframe
+                        src="${getEmbed(meme)}"
+                        title="${meme.name}"
+                        loading="lazy"
+                        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+
+                    <h3>${meme.name}</h3>
+
+                    <a href="${getOriginal(meme)}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Apri video
+                    </a>
+
+                </article>
+
+            `).join("");
+
+            /* Clock it: GIF + audio del meme separato */
+
+            grid.insertAdjacentHTML("beforeend", `
+
+                <article class="meme-card"
+                         style="--card-color:#ff69b4">
+
+                    <div class="tenor-gif-embed"
+                         data-postid="18385213236976692324"
+                         data-share-method="host"
+                         data-width="100%">
+
+                        <a href="https://tenor.com/view/sazzybarb-queen-opp-chelle-clock-that-tea-gif-18385213236976692324">
+                            Clock it
+                        </a>
+
+                    </div>
+
+                    <iframe
+                        class="audio-player"
+                        src="https://www.myinstants.com/instant/nita-90210/embed/"
+                        title="Clock it audio">
+                    </iframe>
+
+                    <h3>CLOCK IT 🤏</h3>
+
+                </article>
+
+            `);
+
+        }
 
         async function checkConnection() {
 
+            const box = document.getElementById("connectionBox");
             const result = document.getElementById("result");
             const reaction = document.getElementById("reaction");
-            const label = document.getElementById("statusLabel");
-            const box = document.getElementById("connectionBox");
+            const gif = document.getElementById("statusGif");
             const retry = document.getElementById("retry");
 
             retry.disabled = true;
 
-            result.textContent = "Connessione in corso...";
-            label.textContent = "CONNECTING...";
-            reaction.textContent = "OH MY GOED";
-
             box.classList.remove("success", "error");
+
+            reaction.textContent = "CONNECTING...";
+
+            result.textContent = "Connessione in corso...";
 
             try {
 
@@ -322,15 +385,17 @@
 
                 result.textContent = data || "HTTP " + response.status;
 
-                if (response.ok && data === "Connected successfully") {
+                if (
+                    response.ok &&
+                    data === "Connected successfully"
+                ) {
 
                     box.classList.add("success");
 
-                    reaction.textContent = "CLOCK IT 🤏";
-                    label.textContent = "DATABASE ONLINE";
-                    document.getElementById("aura").textContent = "+676767";
+                    reaction.textContent = "CONNECTED 💋";
 
-                    showToast("DATABASE CONNESSO. AURA INFINITA.");
+                    gif.src =
+                        "https://media.giphy.com/media/qu9nEIBRG8BNp5ZHkq/giphy.gif";
 
                 } else {
 
@@ -340,7 +405,9 @@
 
             } catch (error) {
 
-                result.textContent = "Impossibile raggiungere connection.php";
+                result.textContent =
+                    "Impossibile raggiungere connection.php";
+
                 showError();
 
             } finally {
@@ -348,118 +415,87 @@
                 retry.disabled = false;
 
             }
+
         }
 
         function showError() {
 
-            document.getElementById("connectionBox").classList.add("error");
+            document.getElementById("connectionBox")
+                .classList.add("error");
 
-            document.getElementById("reaction").textContent = "SCHIZZO MALE";
+            document.getElementById("reaction").textContent =
+                "SCHIZZO MALE";
 
-            document.getElementById("statusLabel").textContent = "DATABASE ERROR";
-
-            document.getElementById("aura").textContent = "-676767";
-
-            showToast("HAI PERSO TUTTA L'AURA.");
-
-        }
-
-        function farmAura(event) {
-
-            aura += 67;
-
-            document.getElementById("auraCounter").textContent =
-                aura.toLocaleString("it-CH");
-
-            spawnMeme("+67 AURA", event.clientX, event.clientY);
-
-            showToast(phrases[Math.floor(Math.random() * phrases.length)]);
+            document.getElementById("statusGif").src =
+                "https://media.giphy.com/media/3nzWmOFkFKU7WRfcOR/giphy.gif";
 
         }
 
-        function spawnMeme(text, x, y) {
+        function shuffleMemes() {
 
-            if (document.body.classList.contains("calm")) return;
+            const grid = document.getElementById("memeGrid");
+            const cards = Array.from(grid.children);
 
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                return;
+            for (let i = cards.length - 1; i > 0; i--) {
+
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+
             }
 
-            const meme = document.createElement("div");
+            cards.forEach(card => grid.appendChild(card));
 
-            meme.className = "pop-meme";
-            meme.textContent = text;
+        }
 
-            meme.style.left = Math.max(10, Math.min(x, innerWidth - 160)) + "px";
-            meme.style.top = Math.max(10, y) + "px";
+        function playRandom() {
 
-            meme.style.setProperty("--rotation",
-                (Math.random() * 40 - 20) + "deg");
+            const meme = memes[
+                Math.floor(Math.random() * memes.length)
+            ];
 
-            document.body.appendChild(meme);
+            document.getElementById("randomPlayer").src =
+                getEmbed(meme, true);
 
-            setTimeout(() => meme.remove(), 2000);
+            document.getElementById("videoDialog").showModal();
+
+        }
+
+        function stopVideos() {
+
+            document.querySelectorAll("iframe").forEach(frame => {
+
+                if (frame.id === "randomPlayer") {
+
+                    frame.src = "about:blank";
+
+                } else {
+
+                    const currentSource = frame.src;
+
+                    frame.src = currentSource;
+
+                }
+
+            });
 
         }
 
         function toggleChaos() {
 
-            chaos = !chaos;
-
-            document.body.classList.toggle("chaos", chaos);
-
-            document.getElementById("chaosButton").textContent =
-                chaos ? "BASTA SCHIZZO MALE" : "ATTIVA IL DELIRIO";
-
-            if (chaos) {
-
-                chaosInterval = setInterval(() => {
-
-                    spawnMeme(
-                        phrases[Math.floor(Math.random() * phrases.length)],
-                        Math.random() * window.innerWidth,
-                        Math.random() * window.innerHeight
-                    );
-
-                }, 500);
-
-            } else {
-
-                clearInterval(chaosInterval);
-
-            }
-        }
-
-        function toggleCalm() {
-
-            document.body.classList.toggle("calm");
-
-            const calm = document.body.classList.contains("calm");
-
-            if (calm && chaos) toggleChaos();
-
-            document.getElementById("calmButton").textContent =
-                calm ? "RIATTIVA I MEME" : "MODALITÀ CALMA";
+            document.body.classList.toggle("chaos");
 
         }
 
-        let toastTimeout;
+        document.getElementById("videoDialog")
+            .addEventListener("close", () => {
 
-        function showToast(message) {
+                document.getElementById("randomPlayer").src =
+                    "about:blank";
 
-            const toast = document.getElementById("toast");
+            });
 
-            clearTimeout(toastTimeout);
-
-            toast.textContent = message;
-            toast.classList.add("visible");
-
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove("visible");
-            }, 2200);
-
-        }
-
+        renderMemes();
         checkConnection();
 
     </script>
