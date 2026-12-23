@@ -391,5 +391,48 @@ footer {
   #statusGif {
       display: none;
   }
+  .player-wrapper {
+    width: 100%;
+    overflow: hidden;
+    background: #111;
+}
 
+.native-player,
+.embedded-player {
+    display: block;
+    width: 100%;
+    height: 340px;
+    object-fit: contain;
+    background: black;
+    border: 0;
+}
+
+.top-grid .native-player,
+.top-grid .embedded-player {
+    height: 430px;
+}
+
+#randomPlayer video,
+#randomPlayer iframe {
+    width: 100%;
+    height: 65vh;
+    object-fit: contain;
+    background: black;
+}
+
+.audio-player {
+    width: 110px !important;
+    height: 200px !important;
+    margin: auto;
+    border: 0 !important;
+}
+
+@media (max-width: 700px) {
+
+    .native-player,
+    .embedded-player {
+        height: 280px;
+    }
+
+}
 }
