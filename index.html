@@ -1,97 +1,468 @@
-<!doctype html>
+<!-- index.html -->
+<!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MYSQL OR NOTHING</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker – Trash Edition 💋</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header class="ticker" aria-label="Docker, PHP, MySQL">
-    🐳 DOCKER ★ PHP ★ MYSQL ★ IT'S HAPPENING ★ TRUST ME BRO ★ DOCKER ★ PHP ★ MYSQL ★
-  </header>
 
-  <main class="desk">
-    <header class="hero">
-      <span class="eyebrow">I4AC / L'INFRASTRUTTURA DEFINITIVA</span>
-      <h1>MYSQL<br><em>OR NOTHING.</em></h1>
-      <p>Un container, un database, una quantità discutibile di ansia.</p>
+<body>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            💋 CLOCK IT 💋 SCHIZZO MALE 💋 67 💋
+            OH MY GOED 💋 SIGNORA I LIMONI 💋
+            UN CRECKS 💋 AURA +100000 💋
+            DOV'È JUSTIN 💋 LE TRUZZE 💋
+            CLOCK IT 💋 SCHIZZO MALE 💋 67 💋
+            OH MY GOED 💋 SIGNORA I LIMONI 💋
+        </div>
+    </div>
+
+    <div class="floating-text sticker-1">67</div>
+    <div class="floating-text sticker-2">+999 AURA</div>
+    <div class="floating-text sticker-3">CLOCK IT 🤏</div>
+    <div class="floating-text sticker-4">UN CRECKS</div>
+    <div class="floating-text sticker-5">SCHIZZO MALE</div>
+    <div class="floating-text sticker-6">🍋</div>
+
+    <header>
+        <span class="badge">CERTIFIED TRASH ITALIANO</span>
+
+        <h1>DOCKER<br><span>TRUZZO EDITION</span></h1>
+
+        <p>Il database più iconico di tutta la I4AC 💋</p>
     </header>
 
-    <section class="dashboard">
-      <figure class="meme left">
-        <img src="https://media.giphy.com/media/qu9nEIBRG8BNp5ZHkq/giphy.gif" alt="Elijah Wood che ride">
-        <figcaption>Io dopo aver scritto 3 righe di PHP</figcaption>
-        <a href="https://giphy.com/gifs/laughing-elijah-wood-immax045-qu9nEIBRG8BNp5ZHkq" target="_blank" rel="noopener noreferrer">GIF source</a>
-      </figure>
+    <main>
 
-      <section class="terminal" id="terminal" data-state="loading" aria-label="Test di connessione">
-        <div class="terminal-bar"><span class="lights" aria-hidden="true">● ● ●</span><span>mysql-test.php</span><span>🖥</span></div>
-        <div class="terminal-body">
-          <div class="state-pill"><span class="dot"></span><span id="state-label">CONNECTING...</span></div>
-          <div id="verdict" class="verdict">PRAYING.</div>
-          <p class="command">&gt; test di connessione con variabili d'ambiente</p>
-          <pre id="output" role="status" aria-live="polite">Controllo MySQL in corso...</pre>
-          <button id="retry" type="button">↻ RETRY / ABBIAMO FEDE</button>
-        </div>
-      </section>
+        <section class="main-grid">
 
-      <figure class="meme right">
-        <img src="https://media.giphy.com/media/3nzWmOFkFKU7WRfcOR/giphy.gif" alt="Patrick Star sconvolto">
-        <figcaption>Patrick quando localhost non è localhost</figcaption>
-        <a href="https://giphy.com/gifs/spongebob-spongebob-squarepants-patrick-star-the-show-3nzWmOFkFKU7WRfcOR" target="_blank" rel="noopener noreferrer">GIF source</a>
-      </figure>
-    </section>
+            <div class="meme-card rotate-left">
+                <img src="https://media.giphy.com/media/qu9nEIBRG8BNp5ZHkq/giphy.gif"
+                     alt="Elijah Wood">
 
-    <section class="reactions" aria-label="Meme">
-      <figure class="reaction">
-        <img src="https://media.giphy.com/media/MZocLC5dJprPTcrm65/giphy.gif" alt="Michael Scott: Oh my God, it's happening">
-        <figcaption>Quando il git push va al primo colpo</figcaption>
-        <a href="https://giphy.com/gifs/theoffice-MZocLC5dJprPTcrm65" target="_blank" rel="noopener noreferrer">GIF source</a>
-      </figure>
-      <div class="quote">OH MY GOD<br>GOD GOD<br><span>GO GO GOD</span></div>
-      <figure class="reaction">
-        <img src="https://media.giphy.com/media/l3vRfhFD8hJCiP0uQ/giphy.gif" alt="Il meme della zucca che balla">
-        <figcaption>Il reparto IT dopo il deploy</figcaption>
-        <a href="https://giphy.com/gifs/dancing-halloween-pumpkin-dance-l3vRfhFD8hJCiP0uQ" target="_blank" rel="noopener noreferrer">GIF source</a>
-      </figure>
-    </section>
-    <footer>100% Docker. 0% fiducia in localhost. 🐳</footer>
-  </main>
+                <h3>IO QUANDO FUNZIONA AL PRIMO COLPO</h3>
+            </div>
 
-  <script>
-    const terminal = document.querySelector('#terminal');
-    const output = document.querySelector('#output');
-    const verdict = document.querySelector('#verdict');
-    const stateLabel = document.querySelector('#state-label');
-    const retry = document.querySelector('#retry');
+            <div class="connection-box" id="connectionBox">
 
-    async function checkConnection() {
-      retry.disabled = true;
-      terminal.dataset.state = 'loading';
-      stateLabel.textContent = 'CONNECTING...';
-      verdict.textContent = 'PRAYING.';
-      output.textContent = 'Controllo MySQL in corso...';
-      try {
-        const response = await fetch('connection.php', { cache: 'no-store' });
-        const result = (await response.text()).trim();
-        const success = response.ok && result === 'Connected successfully';
-        terminal.dataset.state = success ? 'success' : 'error';
-        stateLabel.textContent = success ? 'DATABASE ONLINE' : 'DATABASE ERROR';
-        verdict.textContent = success ? 'WE COOKED.' : 'WE ARE COOKED.';
-        output.textContent = result || ('HTTP ' + response.status);
-      } catch (error) {
-        terminal.dataset.state = 'error';
-        stateLabel.textContent = 'REQUEST FAILED';
-        verdict.textContent = 'WE ARE COOKED.';
-        output.textContent = 'Impossibile raggiungere connection.php.';
-      } finally {
-        retry.disabled = false;
-      }
-    }
+                <div class="terminal-header">
+                    🔴 🟡 🟢
+                    <span>database.exe</span>
+                </div>
 
-    retry.addEventListener('click', checkConnection);
-    checkConnection();
-  </script>
+                <div class="terminal-content">
+
+                    <div class="status-label" id="statusLabel">
+                        CONNESSIONE IN CORSO...
+                    </div>
+
+                    <h2 id="reaction">
+                        OH MY GOED
+                    </h2>
+
+                    <div class="php-output" id="result"
+                         role="status" aria-live="polite">
+                        Sto interrogando il database...
+                    </div>
+
+                    <div class="aura-box">
+                        AURA:
+                        <strong id="aura">...</strong>
+                    </div>
+
+                    <button onclick="checkConnection()" id="retry">
+                        🤏 CLOCK IT — RIPROVA
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="meme-card rotate-right">
+                <img src="https://media.giphy.com/media/uQCGWJr8tU2rXFEPEP/giphy.gif"
+                     alt="Patrick Rabbit">
+
+                <h3>IL MIO ULTIMO NEURONE DURANTE DOCKER</h3>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">💋 MUSEO NAZIONALE DEL TRASH 💋</h2>
+
+        <section class="meme-grid">
+
+            <article class="meme-card pink">
+                <img src="https://media.giphy.com/media/HsY59UTDaKwW4lNm0B/giphy.gif"
+                     alt="67 meme">
+                <h3>SIX SEVEN</h3>
+                <p>+676767 aura</p>
+            </article>
+
+            <article class="meme-card yellow">
+                <div class="tenor-gif-embed"
+                     data-postid="14599271"
+                     data-share-method="host"
+                     data-aspect-ratio="1.4"
+                     data-width="100%">
+                    <a href="https://tenor.com/view/schizzo-male-selfie-upset-frustrated-gif-14599271">
+                        Schizzo male
+                    </a>
+                </div>
+
+                <h3>SCHIZZO MALE</h3>
+                <p>Quando la porta 8080 è già occupata.</p>
+            </article>
+
+            <article class="meme-card green">
+                <div class="tenor-gif-embed"
+                     data-postid="18775231"
+                     data-share-method="host"
+                     data-aspect-ratio="1.33"
+                     data-width="100%">
+                    <a href="https://tenor.com/view/limoni-signora-trashitaliano-gif-18775231">
+                        Signora i limoni
+                    </a>
+                </div>
+
+                <h3>SIGNORA I LIMONI 🍋</h3>
+                <p>Variabili d'ambiente fresche di giornata.</p>
+            </article>
+
+            <article class="meme-card purple">
+                <div class="tenor-gif-embed"
+                     data-postid="3687054196668907537"
+                     data-share-method="host"
+                     data-aspect-ratio="1.19"
+                     data-width="100%">
+                    <a href="https://tenor.com/view/latto-clock-it-gif-3687054196668907537">
+                        Clock it
+                    </a>
+                </div>
+
+                <h3>CLOCK IT 🤏</h3>
+                <p>Quando il professore trova zero errori.</p>
+            </article>
+
+            <article class="meme-card orange">
+                <img src="https://media.giphy.com/media/l3vRfhFD8hJCiP0uQ/giphy.gif"
+                     alt="Pumpkin Dance">
+
+                <h3>PUMPKIN</h3>
+                <p>Io dopo il git push.</p>
+            </article>
+
+            <article class="meme-card blue">
+                <img src="https://media.giphy.com/media/3nzWmOFkFKU7WRfcOR/giphy.gif"
+                     alt="Patrick sconvolto">
+
+                <h3>MA IN CHE SENSO</h3>
+                <p>Docker ha cambiato l'indirizzo IP.</p>
+            </article>
+
+            <!--
+                Per questi meme non è stato verificato un URL diretto
+                della GIF esatta. Inserisci le GIF nella cartella memes.
+                Se mancano, viene mostrata comunque la scritta.
+            -->
+
+            <article class="meme-card pink">
+                <img src="memes/rosario.gif"
+                     alt="Rosario Oh my goed"
+                     onerror="this.hidden=true">
+
+                <div class="giant-text">OH MY GOED 💅</div>
+                <h3>ROSARIO</h3>
+                <p>VAI AZZURRA!</p>
+            </article>
+
+            <article class="meme-card yellow">
+                <img src="memes/crecks.gif"
+                     alt="Un crecks"
+                     onerror="this.hidden=true">
+
+                <div class="giant-text">UN CRECKS</div>
+                <h3>E UN GONFIABILE</h3>
+                <p>Quando il professore controlla il progetto.</p>
+            </article>
+
+            <article class="meme-card purple">
+                <img src="memes/truzze.gif"
+                     alt="Le truzze"
+                     onerror="this.hidden=true">
+
+                <div class="giant-text">LE TRUZZE 💋</div>
+                <h3>TRUZZA CERTIFICATA</h3>
+                <p>Docker ma con le unghie in gel.</p>
+            </article>
+
+            <article class="meme-card white">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/pQenFwVjZ4w"
+                    title="Meme italiano"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+
+                <h3>IL VECCHIO DEL MEME</h3>
+                <p>Il momento meno prevedibile del laboratorio.</p>
+            </article>
+
+            <article class="meme-card green">
+                <img src="memes/vannacci.gif"
+                     alt="Vannacci Jingle Bells"
+                     onerror="this.hidden=true">
+
+                <div class="giant-text">JINGLE BELL 🎄</div>
+                <h3>È NATALE!</h3>
+
+                <iframe class="sound"
+                    src="https://www.myinstants.com/instant/jingle-bell-jingle-bell-vannacci-55340/embed/"
+                    title="Vannacci soundboard"
+                    loading="lazy">
+                </iframe>
+            </article>
+
+            <article class="meme-card orange">
+                <img src="memes/justin.gif"
+                     alt="Justin perché non Napoli"
+                     onerror="this.hidden=true">
+
+                <div class="giant-text">DOV'È JUSTIN?</div>
+                <h3>PERCHÉ NON NAPOLI 😭</h3>
+
+                <iframe class="sound"
+                    src="https://www.myinstants.com/instant/perche-non-napoli-justin-noi-ti-vogliamo-vedere-73507/embed/"
+                    title="Justin soundboard"
+                    loading="lazy">
+                </iframe>
+            </article>
+
+        </section>
+
+        <section class="aura-section">
+
+            <h2>AURA FARMING STATION</h2>
+
+            <div class="aura-counter" id="auraCounter">0</div>
+
+            <button onclick="farmAura(event)">
+                🤏 FARMA AURA
+            </button>
+
+            <button onclick="toggleChaos()" id="chaosButton">
+                ATTIVA IL DELIRIO
+            </button>
+
+            <button onclick="toggleCalm()" id="calmButton">
+                MODALITÀ CALMA
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <strong>DOCKER TRUZZO EDITION</strong>
+        <p>Powered by PHP, MySQL, Portainer e disagio.</p>
+        <p>© 2026 — 67 Industries 💋</p>
+    </footer>
+
+    <div id="toast" role="status"></div>
+
+    <script async src="https://tenor.com/embed.js"></script>
+
+    <script>
+
+        let aura = 0;
+        let chaos = false;
+        let chaosInterval;
+
+        const phrases = [
+            "CLOCK IT 🤏",
+            "SCHIZZO MALE",
+            "OH MY GOED",
+            "67",
+            "UN CRECKS",
+            "SIGNORA I LIMONI 🍋",
+            "LE TRUZZE 💋",
+            "JINGLE BELL È NATALE 🎄",
+            "DOV'È JUSTIN?",
+            "+1000 AURA",
+            "VAI AZZURRA",
+            "PERCHÉ NON NAPOLI"
+        ];
+
+        async function checkConnection() {
+
+            const result = document.getElementById("result");
+            const reaction = document.getElementById("reaction");
+            const label = document.getElementById("statusLabel");
+            const box = document.getElementById("connectionBox");
+            const retry = document.getElementById("retry");
+
+            retry.disabled = true;
+
+            result.textContent = "Connessione in corso...";
+            label.textContent = "CONNECTING...";
+            reaction.textContent = "OH MY GOED";
+
+            box.classList.remove("success", "error");
+
+            try {
+
+                const response = await fetch("connection.php", {
+                    cache: "no-store"
+                });
+
+                const data = (await response.text()).trim();
+
+                result.textContent = data || "HTTP " + response.status;
+
+                if (response.ok && data === "Connected successfully") {
+
+                    box.classList.add("success");
+
+                    reaction.textContent = "CLOCK IT 🤏";
+                    label.textContent = "DATABASE ONLINE";
+                    document.getElementById("aura").textContent = "+676767";
+
+                    showToast("DATABASE CONNESSO. AURA INFINITA.");
+
+                } else {
+
+                    showError();
+
+                }
+
+            } catch (error) {
+
+                result.textContent = "Impossibile raggiungere connection.php";
+                showError();
+
+            } finally {
+
+                retry.disabled = false;
+
+            }
+        }
+
+        function showError() {
+
+            document.getElementById("connectionBox").classList.add("error");
+
+            document.getElementById("reaction").textContent = "SCHIZZO MALE";
+
+            document.getElementById("statusLabel").textContent = "DATABASE ERROR";
+
+            document.getElementById("aura").textContent = "-676767";
+
+            showToast("HAI PERSO TUTTA L'AURA.");
+
+        }
+
+        function farmAura(event) {
+
+            aura += 67;
+
+            document.getElementById("auraCounter").textContent =
+                aura.toLocaleString("it-CH");
+
+            spawnMeme("+67 AURA", event.clientX, event.clientY);
+
+            showToast(phrases[Math.floor(Math.random() * phrases.length)]);
+
+        }
+
+        function spawnMeme(text, x, y) {
+
+            if (document.body.classList.contains("calm")) return;
+
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                return;
+            }
+
+            const meme = document.createElement("div");
+
+            meme.className = "pop-meme";
+            meme.textContent = text;
+
+            meme.style.left = Math.max(10, Math.min(x, innerWidth - 160)) + "px";
+            meme.style.top = Math.max(10, y) + "px";
+
+            meme.style.setProperty("--rotation",
+                (Math.random() * 40 - 20) + "deg");
+
+            document.body.appendChild(meme);
+
+            setTimeout(() => meme.remove(), 2000);
+
+        }
+
+        function toggleChaos() {
+
+            chaos = !chaos;
+
+            document.body.classList.toggle("chaos", chaos);
+
+            document.getElementById("chaosButton").textContent =
+                chaos ? "BASTA SCHIZZO MALE" : "ATTIVA IL DELIRIO";
+
+            if (chaos) {
+
+                chaosInterval = setInterval(() => {
+
+                    spawnMeme(
+                        phrases[Math.floor(Math.random() * phrases.length)],
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+
+                }, 500);
+
+            } else {
+
+                clearInterval(chaosInterval);
+
+            }
+        }
+
+        function toggleCalm() {
+
+            document.body.classList.toggle("calm");
+
+            const calm = document.body.classList.contains("calm");
+
+            if (calm && chaos) toggleChaos();
+
+            document.getElementById("calmButton").textContent =
+                calm ? "RIATTIVA I MEME" : "MODALITÀ CALMA";
+
+        }
+
+        let toastTimeout;
+
+        function showToast(message) {
+
+            const toast = document.getElementById("toast");
+
+            clearTimeout(toastTimeout);
+
+            toast.textContent = message;
+            toast.classList.add("visible");
+
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("visible");
+            }, 2200);
+
+        }
+
+        checkConnection();
+
+    </script>
+
 </body>
 </html>
